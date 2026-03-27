@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Base */
+  --color-canvas:      #F5F0E8;
+  --color-surface:     #FDFAF4;
+  --color-surface-alt: #EDE8DC;
+  --color-border:      #D9D2C2;
+  --color-border-soft: #E8E2D4;
+
+  /* Text */
+  --color-ink:         #2C2416;
+  --color-ink-muted:   #7A6E5F;
+  --color-ink-faint:   #B0A898;
+
+  /* Accent – warm amber-gold */
+  --color-accent:      #C8882A;
+  --color-accent-light:#F0C97A;
+  --color-accent-dim:  #F5E4C0;
+
+  /* Complementary – dusty sage */
+  --color-sage:        #7A9E87;
+  --color-sage-light:  #C8DDD0;
+  --color-sage-dim:    #EBF3EE;
+
+  /* State */
+  --color-error:       #B85C4A;
+  --color-error-dim:   #F8E8E5;
+  --color-success:     #5A8A6A;
+  --color-success-dim: #E5F2EA;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(44,36,22,0.08);
+  --shadow-md:  0 4px 16px rgba(44,36,22,0.10);
+  --shadow-lg:  0 8px 32px rgba(44,36,22,0.12);
+  --shadow-accent: 0 4px 20px rgba(200,136,42,0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Subtle linen texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* Drop zone states */
+.drop-active {
+  border-color: var(--color-accent) !important;
+  background-color: var(--color-accent-dim) !important;
+  box-shadow: var(--shadow-accent);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-surface-alt); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-ink-faint); }
